@@ -1,0 +1,10 @@
+node_modules
+.turbo
+dist
+apps/*/dist
+.postbob
+*.db
+*.db-shm
+*.db-wal
+*.log
+.DS_Store

@@ -1,0 +1,30 @@
+{
+  "name": "postbob",
+  "version": "0.1.0",
+  "description": "Postbob local application CLI",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "postbob": "./dist/postbob.js"
+  },
+  "exports": {
+    ".": "./src/main.ts"
+  },
+  "scripts": {
+    "build": "tsup bin/postbob.ts --format esm --platform node --target node24 --out-dir dist --clean --no-splitting --external node:sqlite",
+    "dev": "tsx src/dev.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@effect/platform-node": "4.0.0-beta.78",
+    "@postbob/server": "workspace:*",
+    "@postbob/web": "workspace:*",
+    "effect": "4.0.0-beta.78"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "tsx": "^4.20.6",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3"
+  }
+}
